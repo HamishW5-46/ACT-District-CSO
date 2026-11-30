@@ -1,0 +1,95 @@
+# Shop visibility changes and handover
+
+This change targets the production theme repository. It does not deploy the theme,
+edit the production database, or change Cloudflare/hosting configuration.
+
+## Indexing and metadata policy
+
+- The shop and product category/tag archives are search landing pages. Each clean
+  archive page self-canonicalises, including page 2 and later. Tracking parameters
+  are omitted from the canonical URL. Product canonicals remain owned by WordPress.
+- Search, category-checkbox, price, stock, sorting, and WooCommerce attribute-filter
+  URLs are browsing tools and receive `noindex`. They remain crawlable so the
+  directive can be read. They do not canonicalise subsets to the whole shop.
+- Jetpack continues to output descriptions. Its SEO and Open Graph filters receive
+  catalogue-specific values. A description fallback runs only when Jetpack's
+  metadata filter did not run. Titles include the category and pagination context.
+- Shop page excerpts and category/tag descriptions are editable metadata sources;
+  relevant fallback text is used where they are empty. Product descriptions and
+  metadata are not overwritten.
+- A dedicated SEO plugin can take metadata ownership: common plugins are detected,
+  Jetpack's conflict filter is honoured, and `aac_shop_seo_enabled` can be filtered
+  to false for another integration. The site's catalogue noindex policy remains
+  active. Verify all output again when changing SEO plugins.
+- Nonempty categories except the configured default product category receive
+  ordinary navigation links and Jetpack sitemap entries. Navigation is a native
+  disclosure so mobile users can reach categories without a large initial list.
+- Configured WooCommerce Cart, Checkout, and My account pages are excluded from
+  Jetpack page/image sitemap generation. Existing exclusions are preserved. Their
+  existing noindex behaviour is not removed. Old, unassigned duplicate pages need
+  a separate content audit; the theme does not delete them.
+
+## Coverage of the 1 December 2026 inspection
+
+The statuses below describe the PR's scope, **not a live production resolution**.
+
+| Finding | Coverage | Remaining work |
+| --- | --- | --- |
+| 1. Shop/category metadata | Complete for the reported theme/Jetpack behaviour | Verify one title/description per page after deployment and fill in editorial descriptions where useful. Google may choose different snippets. |
+| 2. Filter/sort duplication | Partial: explicit noindex policy, clean archive canonicals, distinct paginated titles | Search Console must confirm Google-selected canonicals and indexing after recrawl. |
+| 3. Category discovery | Partial: category links and sitemap entries | Write useful category introductions and review the editorial category hierarchy. |
+| 4. Taxonomy labels/assignments | Not resolved in code | Rename `Books;Most Popular` in WooCommerce itself, audit assignments, and move the two parchment products out of Uncategorized. Preserve URLs where possible; map redirects if slugs change. No display-only rename or automatic term migration is included. |
+| 5. Product content/variants | Not resolved in code | Verify descriptions, editions, dimensions, images, and identifiers with suppliers. Decide whether distinct publications need separate products. |
+| 6. Product structured data | Partial: decode the seller name before WooCommerce serialises it | WooCommerce 11.3.1 still HTML-escapes ampersands in JSON output; this change prevents the extra entity layer but does not replace the entire WooCommerce serializer. Resolve upstream/in the owning plugin, audit real SKUs/GTINs and variable products, configure genuine shipping/returns data, then validate in Rich Results Test/Search Console. No made-up identifiers or policies are added. |
+| 7. Sitemap/noindex mismatch | Complete for the configured WooCommerce utility pages | Allow/rebuild Jetpack's generated sitemap after deployment, purge its cached response, then verify actual XML before resubmitting in Search Console. |
+| 8. Mobile product visibility | Partial: compact introduction, controls, and catalogue thumbnails; corrected obsolete stylesheet dependency handles | Browser-checked at 390 × 844 and 320 × 740 with fixtures. Test real catalogue imagery/content and representative devices; this is not a Core Web Vitals measurement. |
+| 9. Automated-client access | Not resolved in code | Use Search Console live inspection and correlate failures with Cloudflare/origin logs. Retain security protections; confirm verified crawlers rather than trusting user-agent strings. |
+
+## Validation
+
+The isolated test site used WordPress 7.1.5, WooCommerce 11.3.1, Jetpack 16.4,
+PHP 8.4.22, and SQLite Database Integration. It contained synthetic products and
+category fixtures, not a copy of customer/order data.
+
+Run `tests/shop-seo.php` with `WP_ROOT` set to the isolated WordPress root. The
+theme and WooCommerce must be active, permalinks must be enabled, the shop must
+have at least 17 published visible products, and a populated `books` product
+category must exist. The script reads fixtures and refuses production/staging
+environments. Jetpack SEO and sitemaps should be enabled to test their integration;
+run separately without those modules to check the description fallback.
+
+The suite checks real WordPress queries and head output, clean and filtered URLs,
+pagination, tracking URLs, metadata ownership, 404s, sitemap filters, and seller
+data. The plain-permalink branch is checked with a simulated plain shop permalink.
+It does not submit orders or claim Google rich-result validation.
+
+Additional verification: generated Jetpack XML excluded the three configured
+utility pages and included category URLs; HTTP product responses retained simple
+and aggregate offer prices; browser inspection covered category disclosure and
+mobile filter opening/closing. PHP syntax checks and `git diff --check` passed.
+
+SQLite cannot execute the theme's existing `CAST(... AS DECIMAL(10,2))` price-bound
+query through its translator, so fixture price placeholders used the existing
+fallback. Price-query implementation was not changed. Validate price filtering
+on the site's MySQL/MariaDB staging stack before deployment.
+
+## Deployment verification (separate from this PR)
+
+1. On staging with the production plugin/settings stack, verify the active theme
+   and any Site Editor template overrides. Check shop, category, category page 2,
+   product, filter, sort, empty-result, Cart, Checkout, and My account responses.
+2. Confirm one intended title/description/canonical where applicable, `noindex` on
+   filter/sort URLs, and normal indexing eligibility for clean archives/products.
+   Keep the existing filter Apply/Clear behaviour and check price/stock results.
+3. Review mobile shop and category pages with real images, long titles, and both
+   the category disclosure and filter drawer. Test keyboard navigation as well.
+4. After an approved deployment, regenerate/allow Jetpack sitemap generation and
+   purge LiteSpeed/Cloudflare caches as appropriate. Confirm the served XML has
+   changed before submitting it to Search Console. Do not regenerate on every
+   public request or purge caches from theme bootstrap.
+5. Complete the catalogue-data tasks above, validate product rich results, and
+   collect Search Console indexing, crawl, impressions, and Core Web Vitals evidence.
+
+Reference contracts: [Jetpack sitemap exclusion](https://developer.jetpack.com/hooks/jetpack_sitemap_skip_post/),
+[WordPress document titles](https://developer.wordpress.org/reference/hooks/pre_get_document_title/),
+[Google canonicalisation](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).

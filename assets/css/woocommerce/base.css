@@ -279,6 +279,41 @@ body.woocommerce-account.aac-woocommerce-page
   letter-spacing: 0.08em;
 }
 
+.aac-shop-categories {
+  margin: 0 0 20px;
+  color: var(--aac-shop-text);
+}
+
+.aac-shop-categories summary {
+  width: fit-content;
+  padding: 10px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aac-shop-categories ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aac-shop-categories a {
+  display: block;
+  padding: 10px 14px;
+  border: 1px solid var(--aac-shop-border);
+  border-radius: 6px;
+  background: var(--aac-shop-panel);
+  color: var(--aac-shop-link-hover);
+}
+
+.aac-shop-categories a[aria-current="page"] {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
 .aac-shop-archive-intro h1 {
   max-width: 820px;
   margin: 0 0 12px;
@@ -1976,6 +2011,25 @@ body.woocommerce-account:not(.aac-account-auth-page)
 }
 
 @media (max-width: 782px) {
+  .aac-shop-archive-intro {
+    margin-bottom: 16px;
+    padding: 18px;
+  }
+
+  .aac-shop-archive-intro h1 {
+    margin-bottom: 8px;
+    font-size: 2rem;
+  }
+
+  .aac-shop-archive-intro p:not(.aac-shop-archive-intro__eyebrow) {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .aac-shop-categories {
+    margin-bottom: 12px;
+  }
+
   .aac-woocommerce-page .aa-woocommerce-container,
   .aac-woocommerce-page .entry-content > .woocommerce,
   .aac-woocommerce-page .woocommerce-notices-wrapper,
@@ -2132,6 +2186,28 @@ body.woocommerce-account:not(.aac-account-auth-page)
 }
 
 @media (max-width: 520px) {
+  .aac-shop-archive-intro__eyebrow {
+    display: none;
+  }
+
+  .post-type-archive-product .woocommerce-result-count,
+  .tax-product_cat .woocommerce-result-count,
+  .tax-product_tag .woocommerce-result-count {
+    margin-bottom: 8px;
+  }
+
+  .post-type-archive-product .woocommerce-ordering,
+  .tax-product_cat .woocommerce-ordering,
+  .tax-product_tag .woocommerce-ordering {
+    margin-bottom: 16px;
+  }
+
+  .woocommerce ul.products li.product img,
+  .woocommerce ul.products li.product .attachment-woocommerce_thumbnail,
+  .woocommerce ul.products li.product .woocommerce-LoopProduct-link img {
+    height: 180px !important;
+  }
+
   .aac-woocommerce-page #primary.site-main {
     padding-top: 24px;
   }
