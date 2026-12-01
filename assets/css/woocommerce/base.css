@@ -963,6 +963,73 @@ body.single-product.woocommerce #content div.product > div.summary {
   margin: 0 0 22px;
 }
 
+
+/* Keep variation labels aligned with controls, not with the Clear link below. */
+.woocommerce div.product form.cart table.variations {
+  width: 100%;
+  margin: 0;
+}
+
+.woocommerce div.product form.cart table.variations tbody {
+  display: block;
+  width: 100%;
+}
+
+.woocommerce div.product form.cart table.variations tr {
+  display: grid;
+  grid-template-columns: fit-content(10rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+
+.woocommerce div.product form.cart table.variations th.label,
+.woocommerce div.product form.cart table.variations td.value {
+  min-width: 0;
+  padding: 0;
+}
+
+.woocommerce div.product form.cart table.variations th.label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.woocommerce div.product form.cart table.variations label {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.woocommerce div.product form.cart table.variations td.value {
+  display: grid;
+  gap: 8px;
+}
+
+.woocommerce div.product form.cart table.variations select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.woocommerce div.product form.cart table.variations .reset_variations {
+  justify-self: start;
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .woocommerce div.product form.cart table.variations tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .woocommerce div.product form.cart table.variations th.label {
+    min-height: 0;
+  }
+}
+
 .woocommerce div.product form.cart div.quantity {
   float: none;
   margin: 0;
