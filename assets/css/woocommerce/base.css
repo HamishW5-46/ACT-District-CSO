@@ -815,7 +815,7 @@ body.woocommerce-account.aac-woocommerce-page
 
 .woocommerce.single-product div.product {
   display: grid;
-  grid-template-columns: minmax(360px, 0.92fr) minmax(360px, 1fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 48px);
   align-items: start;
 }
@@ -829,6 +829,15 @@ body.woocommerce-account.aac-woocommerce-page
 .woocommerce.single-product div.product div.summary {
   float: none;
   width: auto;
+}
+
+/* Override WooCommerce's #content float widths inside our two-column grid. */
+body.single-product.woocommerce #content div.product > div.images.woocommerce-product-gallery,
+body.single-product.woocommerce #content div.product > div.summary {
+  float: none;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .woocommerce.single-product div.product div.images.woocommerce-product-gallery {
@@ -861,7 +870,8 @@ body.woocommerce-account.aac-woocommerce-page
   img.wp-post-image {
   display: block;
   width: 100%;
-  max-height: 680px;
+  height: clamp(320px, 36vw, 480px);
+  max-height: 480px;
   padding: 18px;
   object-fit: contain;
   box-sizing: border-box;
@@ -869,7 +879,7 @@ body.woocommerce-account.aac-woocommerce-page
 
 .woocommerce div.product div.images .flex-control-thumbs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+  grid-template-columns: repeat(auto-fill, 84px);
   gap: 10px;
   margin: 12px 0 0;
   padding: 0;
@@ -981,9 +991,41 @@ body.woocommerce-account.aac-woocommerce-page
 }
 
 .woocommerce div.product .woocommerce-tabs,
+.woocommerce div.product .aac-selected-variation,
 .woocommerce div.product .related,
 .woocommerce div.product .upsells {
   grid-column: 1 / -1;
+}
+
+.aac-selected-variation {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--aac-shop-border);
+  border-top: 5px solid var(--aac-shop-gold);
+  border-radius: var(--aac-shop-radius);
+  background: var(--aac-shop-panel);
+  box-shadow: var(--aac-shop-shadow-soft);
+}
+
+.aac-selected-variation[hidden] {
+  display: none;
+}
+
+.aac-selected-variation h2 {
+  margin: 0 0 16px;
+  font-size: 1.65rem;
+}
+
+.aac-selected-variation__content {
+  max-width: 75ch;
+  overflow-wrap: anywhere;
+}
+
+.aac-selected-variation__content > .woocommerce-variation-description > :first-child {
+  margin-top: 0;
+}
+
+.aac-selected-variation__content > .woocommerce-variation-description > :last-child {
+  margin-bottom: 0;
 }
 
 .woocommerce div.product .woocommerce-tabs {
