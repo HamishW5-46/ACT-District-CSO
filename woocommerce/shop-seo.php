@@ -129,7 +129,7 @@ function aac_shop_discovery_categories() {
 	$terms = get_terms( array(
 		'taxonomy'   => 'product_cat',
 		'hide_empty' => true,
-		'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+		'exclude'    => array( (int) get_option( 'default_product_cat' ), aac_shop_popularity_term_id() ),
 		'orderby'    => 'name',
 	) );
 	return is_wp_error( $terms ) ? array() : $terms;
@@ -141,11 +141,10 @@ function aac_shop_category_navigation() {
 		return;
 	}
 	$terms = aac_shop_discovery_categories();
-	if ( ! $terms ) {
-		return;
-	}
 	echo '<nav class="aac-shop-categories" aria-label="' . esc_attr__( 'Browse literature categories', 'ACT_District_CSO' ) . '">';
 	echo '<details><summary>' . esc_html__( 'Browse categories', 'ACT_District_CSO' ) . '</summary><ul>';
+	$is_popular = is_shop() && isset( $_GET['orderby'] ) && is_string( $_GET['orderby'] ) && 'popularity' === sanitize_key( wp_unslash( $_GET['orderby'] ) );
+	echo '<li><a href="' . esc_url( aac_shop_popularity_url() ) . '"' . ( $is_popular ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Most Popular', 'ACT_District_CSO' ) . '</a></li>';
 	foreach ( $terms as $term ) {
 		$url = get_term_link( $term );
 		if ( ! is_wp_error( $url ) ) {
@@ -188,3 +187,17 @@ function aac_shop_schema_seller( $markup ) {
 	return $markup;
 }
 add_filter( 'woocommerce_structured_data_product', 'aac_shop_schema_seller' );
+
+/** Reuse WooCommerce's native all-time units-sold ordering. */
+function aac_shop_popularity_url() {
+	return add_query_arg( 'orderby', 'popularity', wc_get_page_permalink( 'shop' ) );
+}
+
+/** Preserve existing links without pretending a ranked view is a product taxonomy. */
+function aac_redirect_popularity_category() {
+	if ( is_product_category( 'most-popular' ) && ! is_feed() ) {
+		wp_safe_redirect( aac_shop_popularity_url(), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'aac_redirect_popularity_category' );
