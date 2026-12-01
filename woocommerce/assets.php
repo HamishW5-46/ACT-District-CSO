@@ -24,10 +24,15 @@ function aac_enqueue_woocommerce_assets() {
 	if ( ! aac_is_woocommerce_screen() ) {
 		return;
 	}
+	// The standalone theme bootstrap already owns these files and cache versions.
+	// Keep this fallback from enqueueing a second copy under the old handles.
+	if ( wp_style_is( 'ACT-District-CSO-woocommerce-base', 'enqueued' ) ) {
+		return;
+	}
 
-	$base_dependency = wp_style_is( 'ACT-District-CSO-Child-components', 'enqueued' )
-		? 'ACT-District-CSO-Child-components'
-		: 'ACT-District-CSO-Child-style';
+	$base_dependency = wp_style_is( 'ACT-District-CSO-components', 'enqueued' )
+		? 'ACT-District-CSO-components'
+		: 'ACT-District-CSO-style';
 
 	$styles = array(
 		'aac-woocommerce'  => array(
