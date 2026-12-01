@@ -832,7 +832,10 @@ body.woocommerce-account.aac-woocommerce-page
 }
 
 /* Override WooCommerce's #content float widths inside our two-column grid. */
-body.single-product.woocommerce #content div.product > div.images.woocommerce-product-gallery,
+body.single-product.woocommerce
+  #content
+  div.product
+  > div.images.woocommerce-product-gallery,
 body.single-product.woocommerce #content div.product > div.summary {
   float: none;
   width: 100%;
@@ -1016,15 +1019,18 @@ body.single-product.woocommerce #content div.product > div.summary {
 }
 
 .aac-selected-variation__content {
-  max-width: 75ch;
   overflow-wrap: anywhere;
 }
 
-.aac-selected-variation__content > .woocommerce-variation-description > :first-child {
+.aac-selected-variation__content
+  > .woocommerce-variation-description
+  > :first-child {
   margin-top: 0;
 }
 
-.aac-selected-variation__content > .woocommerce-variation-description > :last-child {
+.aac-selected-variation__content
+  > .woocommerce-variation-description
+  > :last-child {
   margin-bottom: 0;
 }
 
