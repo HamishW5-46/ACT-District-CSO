@@ -142,6 +142,12 @@ function aac_render_mobile_shop_filters() {
 	<?php
 }
 
+/** Return the legacy term used for the automatic popularity view. */
+function aac_shop_popularity_term_id() {
+	$term = get_term_by( 'slug', 'most-popular', 'product_cat' );
+	return $term instanceof WP_Term ? (int) $term->term_id : 0;
+}
+
 /**
  * Render a shop filter form for either desktop or mobile placement.
  *
@@ -155,6 +161,7 @@ function aac_render_shop_filter_form( $args ) {
 		array(
 			'taxonomy'   => 'product_cat',
 			'hide_empty' => true,
+			'exclude'    => array( aac_shop_popularity_term_id() ),
 			'orderby'    => 'name',
 			'order'      => 'ASC',
 		)
