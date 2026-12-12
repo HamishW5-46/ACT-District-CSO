@@ -1,39 +1,63 @@
+
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
 <!-- wp:group {"tagName":"div","anchor":"content","className":"site-content","layout":{"type":"default"}} -->
 <div id="content" class="wp-block-group site-content">
   <!-- wp:group {"className":"aa-site-container","layout":{"type":"default"}} -->
   <div class="wp-block-group aa-site-container">
-    <!-- wp:group {"tagName":"main","className":"site-main aa-page","layout":{"type":"default"}} -->
-    <main class="wp-block-group site-main aa-page">
-      <!-- wp:group {"tagName":"section","className":"aa-page-hero","layout":{"type":"default"}} -->
-      <section class="wp-block-group aa-page-hero">
-        <!-- wp:group {"className":"aa-container","layout":{"type":"default"}} -->
-        <div class="wp-block-group aa-container">
-          <!-- wp:heading {"level":1} -->
-          <h1 class="wp-block-heading">Page not found</h1>
-          <!-- /wp:heading -->
-          <!-- wp:paragraph {"className":"aa-subtitle"} -->
-          <p class="aa-subtitle">
-            The page you were looking for could not be found.
-          </p>
+    <!-- wp:group {"tagName":"main","className":"site-main aa-page aa-error-page","layout":{"type":"default"}} -->
+    <main class="wp-block-group site-main aa-page aa-error-page">
+
+      <!-- wp:group {"tagName":"section","className":"aa-error-section","layout":{"type":"default"}} -->
+      <section class="wp-block-group aa-error-section">
+
+        <!-- wp:group {"className":"aa-container aa-container--narrow aa-error-inner","layout":{"type":"default"}} -->
+        <div class="wp-block-group aa-container aa-container--narrow aa-error-inner">
+
+          <!-- wp:paragraph {"align":"center","className":"aa-error-code"} -->
+          <p class="has-text-align-center aa-error-code">404</p>
           <!-- /wp:paragraph -->
+
+          <!-- wp:heading {"textAlign":"center","level":1,"className":"aa-error-title"} -->
+          <h1 class="wp-block-heading has-text-align-center aa-error-title">Page not found</h1>
+          <!-- /wp:heading -->
+
+          <!-- wp:paragraph {"align":"center","className":"aa-error-description"} -->
+          <p class="has-text-align-center aa-error-description">The page you're looking for may have been moved, renamed or is no longer available.</p>
+          <!-- /wp:paragraph -->
+
+          <!-- wp:buttons {"className":"aa-error-actions","layout":{"type":"flex","justifyContent":"center"}} -->
+          <div class="wp-block-buttons aa-error-actions">
+
+            <!-- wp:button {"className":"aa-error-home"} -->
+            <div class="wp-block-button aa-error-home">
+              <a class="wp-block-button__link wp-element-button" href="/">Return home</a>
+            </div>
+            <!-- /wp:button -->
+
+            <!-- wp:button {"className":"is-style-outline aa-error-back"} -->
+            <div class="wp-block-button is-style-outline aa-error-back">
+              <a class="wp-block-button__link wp-element-button" href="/">Go back</a>
+            </div>
+            <!-- /wp:button -->
+
+          </div>
+          <!-- /wp:buttons -->
+
+          <!-- wp:group {"className":"aa-error-search","layout":{"type":"default"}} -->
+          <div class="wp-block-group aa-error-search">
+
+            <!-- wp:search {"label":"Search the website","showLabel":false,"placeholder":"Search the website...","buttonText":"Search","buttonPosition":"button-outside","buttonUseIcon":true} /-->
+
+          </div>
+          <!-- /wp:group -->
+
         </div>
         <!-- /wp:group -->
+
       </section>
       <!-- /wp:group -->
 
-      <!-- wp:group {"tagName":"section","className":"aa-page-content","layout":{"type":"default"}} -->
-      <section class="wp-block-group aa-page-content">
-        <!-- wp:group {"className":"aa-container aa-container--narrow","layout":{"type":"default"}} -->
-        <div class="wp-block-group aa-container aa-container--narrow">
-          <!-- wp:paragraph -->
-          <p>Please use the navigation above or return to the home page.</p>
-          <!-- /wp:paragraph -->
-        </div>
-        <!-- /wp:group -->
-      </section>
-      <!-- /wp:group -->
     </main>
     <!-- /wp:group -->
   </div>
